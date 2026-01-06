@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %} Cartelera de Proyectos   {% endblock title %}
+{% block content %}
+<h2> On tour 2026 </h2>
+<ul>
+  
+    {% for proyecto in lista_proyectos %}
+     <li>{{proyecto.id}} </li>
+      <li>{{proyecto.nombre}} </li>
+       <li>{{proyecto.descripcion}} </li>
+        <li>{{proyecto.url}} </li>
+        <li><a href="{% url 'editar_proyecto' proyecto.id %}"> Editar </a></li>
+         <li><a href="{% url 'eliminar_proyecto' proyecto.id %}">Eliminar </a> </li>    
+         {% empty %} 
+         <li>No se encuentran proyectos en la lista </li> 
+       {% endfor %} 
+</ul>    
+{% endblock %}
